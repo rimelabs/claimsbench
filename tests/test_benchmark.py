@@ -9,7 +9,8 @@ from claimsbench.checks import CODE_CHECKS, GROUPS, run_checks
 from claimsbench.form import ANSWERS, KINDS, PURPOSES, TEAMS, Form, needed
 
 CARDS = {name: data.load_cards(name) for name in data.SETS}
-ALL = [pytest.param(c, id=f"{name}-{i}") for name, cards in CARDS.items() for i, c in cards.items()]
+GAPS = data.load_cards(data.ROOT / "data" / "gaps.jsonl")
+ALL = [pytest.param(c, id=f"{name}-{i}") for name, cards in {**CARDS, "gaps": GAPS}.items() for i, c in cards.items()]
 
 
 class RightAnswers:
@@ -44,6 +45,14 @@ def test_the_sets():
     for cards in CARDS.values():
         assert len(cards) == 64
     assert not set(CARDS["practice"]) & set(CARDS["test"])
+
+
+@pytest.mark.parametrize("name", data.SETS)
+def test_every_answer_is_right_in_some_call(name):
+    golds = [c["gold"] for c in [*CARDS[name].values(), *GAPS.values()]]
+    right = {pair for g in golds for pair in [*g["fields"].items(), ("purpose", g["purpose"]), ("kind", g["kind"]), ("team", g["team"])]}
+    lists = {**ANSWERS, "purpose": PURPOSES, "kind": KINDS, "team": TEAMS}
+    assert not {(f, a) for f, answers in lists.items() for a in answers or ()} - right
 
 
 @pytest.mark.parametrize("card", ALL)
