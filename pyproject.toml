@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimsbench"
+version = "0.1.0"
+description = "64 simulated phone calls that test whether an agent fills in a claims form correctly"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["anthropic>=2.25"]
+
+[project.optional-dependencies]
+openai = ["openai>=3"]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["claimsbench", "claimsbench.agents"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

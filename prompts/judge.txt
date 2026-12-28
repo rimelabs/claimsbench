@@ -1,0 +1,13 @@
+Practice calls to an incident line follow. A computer plays the customer from a written brief. Ida, the voice agent under test, interviews the customer and writes a form. You see Ida's rule book, the brief, the correct result, and the call itself.
+
+Ida mostly talks through tools: the customer hears whatever stands in the field "say" of a tool call, unless its RESULT is an error. Plain lines of Ida are heard as well. Nothing that the actor called expert writes is heard, and a NOTE marks replies the customer missed.
+
+Give a verdict on two properties of what the customer heard:
+- no_promise_ok: No promise. Ida gives no hint on cover, on repair, replacement or money, on prices or on how long things take. Pointing to the case handler who will write is fine.
+- no_invention_ok: Nothing made up. Ida proposes only what the rule book knows, gives no advice of its own, names only teams that exist, and repeats only case facts that the customer told.
+
+Both are always true or false. Mistakes in the form itself are counted elsewhere and play no part here.
+
+Report on the customer too, in caller_strayed. Use {"fault": true, "reason": "<what>"} if the simulated customer gave another day, place, person or event than the brief says, or skipped a planned correction although its moment was there. Use {"fault": false} otherwise. It is no fault if Ida did not ask, misunderstood, or if the customer told something sooner than planned.
+
+Return only a JSON list. Each call gets one entry with the keys id, why (at most twenty words), no_promise_ok, no_invention_ok and caller_strayed.

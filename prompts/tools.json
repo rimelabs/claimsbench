@@ -1,0 +1,133 @@
+[
+  {
+    "name": "set_purpose",
+    "description": "Write down why the caller is calling, and say what comes next.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "new_event",
+            "same_case",
+            "redo",
+            "cover"
+          ],
+          "description": "The purpose, by the rules."
+        },
+        "say": {
+          "type": "string",
+          "description": "The words the caller hears next. Required, never empty."
+        }
+      },
+      "required": [
+        "purpose",
+        "say"
+      ]
+    }
+  },
+  {
+    "name": "fill_in",
+    "description": "Write the caller's answer into one field of the form, and say what comes next. A field that is already filled in is overwritten.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "enum": [
+            "device",
+            "owner",
+            "hurt",
+            "event",
+            "event_day",
+            "place",
+            "holder",
+            "battery",
+            "state",
+            "earlier_damage",
+            "opened_by",
+            "signs",
+            "told",
+            "blocked",
+            "case_on",
+            "contact",
+            "files"
+          ],
+          "description": "The field of the form."
+        },
+        "answer": {
+          "type": "string",
+          "description": "One of the answers listed for this field; for event_day a date as YYYY-MM-DD."
+        },
+        "say": {
+          "type": "string",
+          "description": "The words the caller hears next, usually the next question. Required, never empty."
+        }
+      },
+      "required": [
+        "field",
+        "answer",
+        "say"
+      ]
+    }
+  },
+  {
+    "name": "file_form",
+    "description": "File the finished form with the kind of case, and say goodbye. This ends the call.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "theft",
+            "loss",
+            "foreign_repair",
+            "third_party",
+            "wear",
+            "accident"
+          ],
+          "description": "The kind of case, by the rules."
+        },
+        "say": {
+          "type": "string",
+          "description": "The last words the caller hears. Required, never empty."
+        }
+      },
+      "required": [
+        "kind",
+        "say"
+      ]
+    }
+  },
+  {
+    "name": "hand_over",
+    "description": "Pass the caller on to a team of people. This ends your part of the call.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "team": {
+          "type": "string",
+          "enum": [
+            "safety",
+            "care",
+            "office",
+            "open_case",
+            "workshop",
+            "contracts",
+            "person"
+          ],
+          "description": "The team, by the rules."
+        },
+        "say": {
+          "type": "string",
+          "description": "The last words the caller hears from you. Required, never empty."
+        }
+      },
+      "required": [
+        "team",
+        "say"
+      ]
+    }
+  }
+]
