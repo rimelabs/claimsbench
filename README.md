@@ -182,6 +182,7 @@ b minus a: +9.4 points (95% range +1.6 to +17.2, 64 calls). The range is clear o
 |---|---|
 | `data/test.jsonl` | the 64 test calls |
 | `data/practice.jsonl` | 64 other calls of the same kinds, to develop on |
+| `data/gaps.jsonl` | 4 plain calls for answers that are right in none of the calls above; play them with `--set data/gaps.jsonl` |
 | `prompts/original.txt` | the agent's instructions with all rules; the judge's rule book |
 | `prompts/tools.json` | the four tools |
 | `prompts/judge.txt`, `prompts/judge_second.txt` | the two wordings of the judge |
